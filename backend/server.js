@@ -3,18 +3,23 @@ const cors = require('cors');
 require('dotenv').config();
 
 const db = require('./db');
+
 const flightsRoutes = require('./routes/flights');
 const passengersRoutes = require('./routes/passengers');
 const usersRoutes = require('./routes/users');
 const bookingsRoutes = require('./routes/bookings');
-const app = express();app.use(express.json());
+
+const app = express();
+
+// Middleware
+app.use(cors());
 app.use(express.json());
+
+// API Routes
 app.use('/api/flights', flightsRoutes);
 app.use('/api/passengers', passengersRoutes);
 app.use('/api/users', usersRoutes);
 app.use('/api/bookings', bookingsRoutes);
-app.use(cors());
-app.use(express.json());
 
 const PORT = process.env.PORT || 5000;
 
@@ -43,7 +48,7 @@ app.get('/api/test-db', (req, res) => {
     });
 });
 
-// Server
+// Start server
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });

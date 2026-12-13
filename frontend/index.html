@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flight Operations Management System</title>
+
+<link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-plane-departure"></i>
+                <span>Sky<span class="logo-highlight">Ops</span></span>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav>
+                <a href="#" class="nav-link active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-plane"></i>
+                    Flights
+                </a>
+
+                <a href="#passengers" class="nav-link">
+    <i class="fa-solid fa-users"></i>
+    Passengers
+</a>
+
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-ticket"></i>
+                    Bookings
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-gear"></i>
+                    Settings
+                </a>
+
+                <a href="#" class="nav-link">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div>
+                    <h2>Dashboard</h2>
+                    <p>Welcome back! Here's your flight operations overview.</p>
+                </div>
+
+                <div class="profile">
+                    <div class="notification">
+                        <i class="fa-regular fa-bell"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <div class="profile-avatar">A</div>
+                        <div>
+                            <h4>Admin</h4>
+                            <span>Administrator</span>
+                        </div>
+                    </div>
+                </div>
+
+            </header>
+
+            <!-- Dashboard Overview -->
+            <section class="overview">
+
+                <div class="section-heading">
+                    <h3>Overview</h3>
+                    <span>Flight Operations</span>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-plane"></i>
+                        </div>
+                        <p>Total Flights</p>
+                        <h2 id="totalFlights">--</h2>
+                        <span>Registered flights</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <p>Total Passengers</p>
+                        <h2 id="totalPassengers">--</h2>
+                        <span>Registered passengers</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-ticket"></i>
+                        </div>
+                        <p>Total Bookings</p>
+                        <h2 id="totalBookings">--</h2>
+                        <span>Flight reservations</span>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
+                        </div>
+                        <p>System Status</p>
+                        <h2>Active</h2>
+                        <span>Operations running</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Recent Flights -->
+            <section class="flights-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h3>Recent Flights</h3>
+                        <p>Manage and monitor your flight operations.</p>
+                    </div>
+
+                    <button class="primary-btn" onclick="openAddFlightForm()">
+    <i class="fa-solid fa-plus"></i>
+    Add Flight
+</button>
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+                        <thead>
+                            <tr>
+                               <th>Flight Number</th>
+<th>Airline</th>
+<th>Departure</th>
+<th>Destination</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+                        </thead>
+
+                        <tbody id="flightTableBody">
+                            <tr>
+                                <td colspan="6" class="empty-message">
+                                    Loading flight information...
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
+                </div>
+<div id="addFlightForm" class="form-container" style="display: none;">
+    <h2>Add New Flight</h2>
+
+    <form id="flightForm">
+        <input type="text" id="flightNumber" placeholder="Flight Number" required>
+
+        <input type="text" id="airline" placeholder="Airline" required>
+
+        <input type="text" id="departure" placeholder="Departure" required>
+
+        <input type="text" id="destination" placeholder="Destination" required>
+
+        <label>Departure Time</label>
+        <input type="datetime-local" id="departureTime" required>
+
+        <label>Arrival Time</label>
+        <input type="datetime-local" id="arrivalTime" required>
+
+        <select id="status" required>
+            <option value="Scheduled">Scheduled</option>
+            <option value="Delayed">Delayed</option>
+            <option value="Cancelled">Cancelled</option>
+        </select>
+
+        <button type="submit" class="primary-btn">Save Flight</button>
+
+        <button type="button" onclick="closeAddFlightForm()">Cancel</button>
+    </form>
+</div>
+            </section>
+            <!-- Passenger Management -->
+<section class="flights-section" id="passengers">
+
+    <div class="section-heading">
+        <div>
+            <h3>Passenger Management</h3>
+            <p>Manage and monitor passenger information.</p>
+            <button class="primary-btn" onclick="openAddPassengerForm()">
+    <i class="fa-solid fa-plus"></i>
+    Add Passenger
+</button>
+        </div>
+    </div>
+<div id="addPassengerForm" class="form-container" style="display: none;">
+
+    <h2>Add New Passenger</h2>
+
+    <form id="passengerForm">
+
+        <input type="text" id="firstName" placeholder="First Name" required>
+
+        <input type="text" id="lastName" placeholder="Last Name" required>
+
+        <input type="email" id="passengerEmail" placeholder="Email" required>
+
+        <input type="text" id="passportNumber" placeholder="Passport Number" required>
+
+        <input type="text" id="phone" placeholder="Phone Number" required>
+
+        <button type="submit" class="primary-btn">Save Passenger</button>
+
+        <button type="button" onclick="closeAddPassengerForm()">Cancel</button>
+
+    </form>
+
+</div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Passenger ID</th>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Email</th>
+                    <th>Passport Number</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="passengerTableBody">
+                <tr>
+                    <td colspan="7">Loading passenger information...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+            <footer>
+                © 2026 SkyOps - Flight Operations Management System
+            </footer>
+<!-- Booking Management Section -->
+<section id="bookings" class="content-section">
+
+    <div class="section-header">
+        <h1>Booking Management</h1>
+
+        <button class="primary-btn" onclick="openAddBookingForm()">
+            <i class="fa-solid fa-plus"></i>
+            Add Booking
+        </button>
+    </div>
+
+    <div id="addBookingForm" class="form-container" style="display: none;">
+        <h2>Add New Booking</h2>
+
+        <form id="bookingForm">
+
+    <input type="number" id="bookingPassengerId"
+        placeholder="Passenger ID" required>
+
+    <input type="number" id="bookingFlightId"
+        placeholder="Flight ID" required>
+
+    <input type="text" id="bookingSeatNumber"
+        placeholder="Seat Number (e.g. 12A)" required>
+
+    <select id="bookingStatus" required>
+        <option value="">Select Status</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Pending">Pending</option>
+        <option value="Cancelled">Cancelled</option>
+    </select>
+
+    <button type="submit" class="primary-btn">
+        Save Booking
+    </button>
+
+    <button type="button" onclick="closeAddBookingForm()">
+        Cancel
+    </button>
+
+</form>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Booking ID</th>
+                <th>Passenger ID</th>
+                <th>Flight ID</th>
+                <th>Booking Date</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="bookingTableBody"></tbody>
+    </table>
+
+</section>
+        </main>
+
+    </div>
+
+<script>
+    console.log("Script loaded successfully!");
+    console.log(typeof deletePassenger);
+</script>
+<script src="script.js" defer></script>
+</body>
+</html>
